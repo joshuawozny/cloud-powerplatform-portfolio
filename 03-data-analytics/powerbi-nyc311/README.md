@@ -9,6 +9,7 @@ This project serves as the primary applied demonstration for the **PL-300** cert
 **Dataset:** NYC 311 Service Requests — approximately 35M+ records spanning multiple years of city service activity across all five boroughs.
 **Source:** [NYC Open Data](https://data.cityofnewyork.us)
 **API Endpoint:** `https://data.cityofnewyork.us/resource/erm2-nwe9.json`
+**Sample Power Query:** [`./docs/nyc311_sample_import.pq`](./docs/nyc311_sample_import.pq) imports a bounded, typed sample directly from this endpoint.
 
 The platform answers:
 - Where and when are service requests concentrated across NYC boroughs?
@@ -205,7 +206,8 @@ powerbi-nyc311/
 ├── dax/
 │   └── measures.md                                     ← Full DAX measure library
 ├── docs/
-│   └── data_dictionary.md                              ← Source column definitions
+│   ├── data_dictionary.md                              ← Source column definitions
+│   └── nyc311_sample_import.pq                         ← Bounded Socrata API sample query
 ├── screenshots/
 │   ├── 00_model_diagram.png                            ← Semantic model view
 │   ├── 01_overview_dashboard.png
@@ -225,7 +227,7 @@ powerbi-nyc311/
 **To open the report and semantic model locally:**
 1. Clone the repository and open `reports/NYC_311_Service_Requests_Dashboard.pbip` in Power BI Desktop with PBIP format enabled (Options → Preview Features → Store semantic model using enhanced metadata format)
 2. The semantic model connects to the `NYC311_Lakehouse` SQL analytics endpoint in the Fabric workspace — a Fabric PPU or trial license is required to connect to the live environment
-3. For local exploration without a Fabric workspace, the M query in the semantic model partition can be redirected to query the NYC Open Data API directly
+3. For local exploration without a Fabric workspace, create a blank query in Power BI Desktop, open Advanced Editor, and paste the contents of [`./docs/nyc311_sample_import.pq`](./docs/nyc311_sample_import.pq). It requests up to 50,000 records created from January 1, 2024 through today, excludes rows without a borough, and selects only the documented analysis columns. Adjust `StartDate` and the filters in `WhereClause` as needed. This is a sample import and does not replace the report's Fabric-backed model or retrieve the full dataset.
 
 **To review the semantic model definition:**
 Open any `.tmdl` file in the `reports/NYC_311_Service_Requests_Dashboard.SemanticModel/definition/` folder in Tabular Editor 3 or a text editor. The `model.tmdl`, `relationships.tmdl`, and `tables/*.tmdl` files contain the complete model definition in readable format.
